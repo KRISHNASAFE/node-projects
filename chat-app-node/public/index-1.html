@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Time Chat</title>
+    <!-- Use the correct path to load the Socket.io client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <ul id="messages"></ul>
+    <input id="input" autocomplete="off" /><button id="send">Send</button>
+
+    <script>
+        const socket = io(); // Connect to the Socket.io server
+
+        socket.on('chat message', (msg) => {
+            document.getElementById('messages').innerHTML += `<li>${msg}</li>`;
+        });
+
+        document.getElementById('send').addEventListener('click', () => {
+            const input = document.getElementById('input');
+            const msg = input.value.trim();
+            
+            if (msg !== "") {
+                socket.emit('chat message', msg); // Send the message to the server
+                input.value = ""; // Clear the input field
+            }
+        });
+    </script>
+</body>
+</html>

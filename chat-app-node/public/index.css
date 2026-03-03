@@ -1,0 +1,21 @@
+body {
+    margin: 0
+}
+
+h1{
+    align-items: center;
+    text-align: center;
+    color: brown;
+    font-family:'Times New Roman', Times, serif;
+}
+
+#messages {
+    display:block;
+    margin: 10px;
+}
+
+#send-button {
+    display: flex;
+    padding: 5px;
+    margin: 10px;
+}

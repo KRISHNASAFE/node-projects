@@ -1,0 +1,35 @@
+const assert = require('chai').assert;
+const io = require('socket.io-client');
+const serverUrl = 'http://localhost:3001';
+
+describe('Socket.io test', function() {
+    this.timeout(5000);
+  let client1, client2;
+
+  before(function(done) {
+    // Connect to the server
+    client1 = io.connect(serverUrl);
+    client2 = io.connect(serverUrl);
+    done();
+  });
+
+  after(function(done) {
+    // Disconnect from the server
+    client1.disconnect();
+    client2.disconnect();
+    done();
+  });
+
+  it('Should be able to send and receive messages', function(done) {
+    client1.emit('message', 'Hello, world!');
+    client2.on('message', function(msg) {
+      assert.equal(msg, 'Hello, world!');
+      done();
+    });
+  });
+});
+
+
+
+
+/*"test": "echo \"Error: no test specified\" && exit 1"*/
